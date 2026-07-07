@@ -1,21 +1,21 @@
-#include <Arduino.h>
-#include <Wire.h>
-#include <RDA5807.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
+#include <Arduino.h>
+#include <RDA5807.h>
+#include <Wire.h>
 
-#define OLED_WIDTH   128
-#define OLED_HEIGHT  64
-#define OLED_ADDR    0x3C
+#define OLED_WIDTH 128
+#define OLED_HEIGHT 64
+#define OLED_ADDR 0x3C
 
-#define PIN_SEEK_UP   2
+#define PIN_SEEK_UP 2
 #define PIN_SEEK_DOWN 3
-#define PIN_VOL_UP    4
-#define PIN_VOL_DOWN  5
+#define PIN_VOL_UP 4
+#define PIN_VOL_DOWN 5
 
-#define FM_START_FREQ 10390  // 103.90 MHz, dalam satuan 10 kHz
-#define VOLUME_MAX    15
-#define DEBOUNCE_MS   200
+#define FM_START_FREQ 10390 // 103.90 MHz, dalam satuan 10 kHz
+#define VOLUME_MAX 15
+#define DEBOUNCE_MS 200
 
 RDA5807 rx;
 Adafruit_SSD1306 display(OLED_WIDTH, OLED_HEIGHT, &Wire, -1);
@@ -62,12 +62,14 @@ void loop() {
     showStatus();
   }
   if (buttonPressed(PIN_VOL_UP)) {
-    if (volume < VOLUME_MAX) volume++;
+    if (volume < VOLUME_MAX)
+      volume++;
     rx.setVolume(volume);
     showStatus();
   }
   if (buttonPressed(PIN_VOL_DOWN)) {
-    if (volume > 0) volume--;
+    if (volume > 0)
+      volume--;
     rx.setVolume(volume);
     showStatus();
   }
